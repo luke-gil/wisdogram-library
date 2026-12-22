@@ -148,6 +148,18 @@ a.v:hover{background:rgba(6,178,187,.1)}
 .wg-head .sub{font:400 clamp(19px,1vw + 14px,24px)/1.4 var(--body);color:var(--ink-soft);margin:0}
 .wg-fig{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(46,40,42,.45)}
 .wg-fig img{width:100%;aspect-ratio:16/9;object-fit:contain;background:var(--paper)}
+.wg-peek{display:block;position:relative;overflow:hidden;background:var(--paper)}
+.wg-peek img{transform-origin:0 0}
+.wg-peek.go img{animation:wg-peek 4.9s cubic-bezier(.45,0,.3,1) both}
+@keyframes wg-peek{0%{transform:translate(0,0) scale(1)}22%,38%{transform:var(--p1)}60%,76%{transform:var(--p2)}100%{transform:translate(0,0) scale(1)}}
+/* play square: in the margin just left of the Wisdogram's own title (title starts at 10.4% across, centred 11% down) */
+.wg-play{position:absolute;right:91%;top:12.5%;width:min(6.8%,48px);aspect-ratio:1;margin-top:max(-3.4%,-24px);border-radius:22%;display:grid;place-content:center;background:var(--orange);color:var(--ink)}
+.wg-play svg{width:clamp(10px,1.4vw,18px);height:auto;margin-left:8%}
+.wg-peek.beat .wg-play{animation:wg-beat 1.9s ease-in-out infinite}
+@keyframes wg-beat{0%,60%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(247,136,40,.45)}25%{transform:scale(1.07)}55%{box-shadow:0 0 0 clamp(3px,.7vw,8px) rgba(247,136,40,0)}}
+@media (prefers-reduced-motion:reduce){.wg-peek.go img,.wg-peek.beat .wg-play{animation:none}}
+.wg-explore{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;padding:16px;border-top:1px solid var(--line)}
+.wg-explore>span{color:var(--ink-soft)}
 .wg-fig figcaption{font:500 13px/1.4 var(--ui);color:var(--ink-soft);padding:10px 16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .wg-fig figcaption a{color:var(--ink);text-decoration:none;background:var(--teal-16);border-radius:4px;padding:1px 5px}
 .wg-cols{display:grid;gap:32px;padding:clamp(26px,4vw,44px) 0;grid-template-columns:minmax(0,1fr)}
@@ -228,7 +240,8 @@ dialog[open]{animation:pop .35s var(--ease)}
     <p class="sub">Exploring the path of trusted authority with Moses</p>
   </header>
   <figure class="wg-fig">
-    <img src="img/authority-loop.webp" srcset="img/authority-loop-800.webp 800w, img/authority-loop.webp 1600w" sizes="(max-width:1240px) 100vw, 1180px" width="1600" height="900" alt="Authority Loop Wisdogram: Exploring the path of trusted authority with Moses. How God tests our power before he confronts the system. Authority given, identified, surrendered, faced and embraced, and the exits that pull a leader out of the loop." fetchpriority="high">
+    <a class="wg-peek" href="authority-loop-explore" data-track="explore-image-authority-loop" aria-label="Explore Authority Loop step by step" style="--p1:translate(-88.52%,-36.25%) scale(2.7);--p2:translate(-124.38%,-48.75%) scale(2.7)"><img src="img/authority-loop.webp" srcset="img/authority-loop-800.webp 800w, img/authority-loop.webp 1600w" sizes="(max-width:1240px) 100vw, 1180px" width="1600" height="900" alt="Authority Loop Wisdogram: Exploring the path of trusted authority with Moses. How God tests our power before he confronts the system. Authority given, identified, surrendered, faced and embraced, and the exits that pull a leader out of the loop." fetchpriority="high"><span class="wg-play" aria-hidden="true"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1.5 1.6v12.8L13 8z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span></a>
+    <div class="wg-explore"><a class="btn" href="authority-loop-explore" data-track="explore-authority-loop"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1.5 1.6v12.8L13 8z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Explore it step by step</a><span>Go round the loop one stage at a time, or zoom in anywhere.</span></div>
     <figcaption><span>Authority Loop · Wisdogram® Luke Gilbert</span><a href="img/authority-loop.webp" target="_blank" rel="noopener" data-track="full-image-authority-loop">Open full size</a></figcaption>
   </figure>
   <div class="wg-cols">
@@ -306,6 +319,12 @@ if(mb&&nav){const setOpen=o=>{nav.classList.toggle('open',o);mb.setAttribute('ar
   document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false)});}
 $$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()}));
 })();
+</script>
+<script>
+(()=>{const a=document.querySelector('.wg-peek');if(!a||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const play=()=>a.classList.add('go');let done=0;a.firstElementChild.addEventListener('animationend',()=>{a.classList.remove('go');if(!done){done=1;setTimeout(()=>a.classList.remove('beat'),7600)}});
+const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();a.classList.add('beat');setTimeout(play,1900)}},{threshold:.75});io.observe(a);
+a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')play()})})();
 </script>
 </body>
 </html>
